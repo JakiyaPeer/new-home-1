@@ -1,0 +1,180 @@
+jakiyapeer_db_user
+mHLQmEuED8NT9bi2
+mongodb+srv://jakiyapeer_db_user:mHLQmEuED8NT9bi2@cluster0.vpl4zkc.mongodb.net/Message
+
+
+
+jakiyapeer_db_user
+
+
+x8CJpksIf1uF73cl
+
+mongodb+srv://<jakiyapeer_db_user>:x8CJpksIf1uF73cl@cluster0.yhddgjj.mongodb.net/
+
+
+mongodb+srv://<db_username>:x8CJpksIf1uF73cl@cluster0.yhddgjj.mongodb.net/
+
+
+const User = require('../models/User');
+
+// Register User
+const registerUser = async (req, res) => {
+    try {
+        const { name, email, phone, address } = req.body;
+
+        const newUser = new User({
+            name,
+            email,
+            phone,
+            address
+        });
+
+        await newUser.save();
+
+        res.status(201).json({
+            message: 'User Registered Successfully!',
+            user: newUser
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Registration Failed',
+            error: error.message
+        });
+    }
+};
+
+
+// Dashboard - Get All Registered Users
+const getUsers = async (req, res) => {
+    try {
+        const users = await User.find().sort({
+            createdAt: -1
+        });
+
+        res.status(200).json({
+            message: 'Users Fetched Successfully!',
+            totalUsers: users.length,
+            users: users
+        });
+
+    } catch (error) {
+        console.log(error);
+
+        res.status(500).json({
+            message: 'Failed to Fetch Users',
+            error: error.message
+        });
+    }
+};
+
+module.exports = {
+    registerUser,
+    getUsers
+};
+
+
+const User = require('../models/User');
+
+// Register User
+const NewUser = async (req, res) => {
+    try {
+        const { name, email, phone, address } = req.body;
+
+        const newUser = new User({
+            name,
+            email,
+            phone,
+            address
+        });
+
+        await newUser.save();
+
+        res.status(201).json({
+            message: 'User Registered Successfully!',
+            user: newUser
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Registration Failed',
+            error: error.message
+        });
+    }
+};
+
+// Get Users for Dashboard
+const getUsers = async (req, res) => {
+    try {
+        const users = await User.find().sort({
+            createdAt: -1
+        });
+
+        res.status(200).json({
+            totalUsers: users.length,
+            users: users
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to Fetch Users',
+            error: error.message
+        });
+    }
+};
+
+module.exports = {
+    NewUser,
+    getUsers
+};
+const express = require('express');
+const router = express.Router();
+
+const {
+    registerUser,
+    getUsers
+} = require('../Controllers/UserController');
+
+// Register API
+router.post('/register', registerUser);
+
+// Dashboard API
+router.get('/users', getUsers);
+
+module.exports = router;
+- User → MongoDB Model.
+- user → புதிதாக உருவாக்கும் ஒரு user object.
+- users → Database-ல் இருந்து கிடைக்கும் users array.
+இப்போது இந்த இரண்டு errors-ம் சரியாகிவிடும்!
+
+
+jakiyapeer_db_user
+
+k2vy2zgjlRn1FrzJ
+
+
+mongodb+srv://<db_username>:k2vy2zgjlRn1FrzJ@cluster0.gxlxp9d.mongodb.net/
+
+mongodb+srv://jakiyapeer_db_user:%3%3E@cluster0.gxlxp9d.mongodb.net/Aysha
+mongodb+srv://jakiyapeer_db_user:%3%3E@cluster0.gxlxp9d.mongodb.net/Aysha
+
+
+
+mongodb+srv://jakiyapeer_db_user:k2vy2zgjlRn1FrzJ@cluster0.gxlxp9d.mongodb.net/
+
+
+jakiyapeer_db_user
+
+
+l7rp5zp4JqECA7Pr
+
+
+l7rp5zp4JqECA7Pr
+
+
+mongodb+srv://jakiyapeer_db_user:l7rp5zp4JqECA7Pr@cluster0.h7rvu3h.mongodb.net/
+
+
+jakiyapeer_db_user
+xI5QHkdDkWq2Rtf2
+mongodb+srv://jakiyapeer_db_user:xI5QHkdDkWq2Rtf2@cluster0.lncojrq.mongodb.net/
