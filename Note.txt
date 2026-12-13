@@ -185,3 +185,4 @@ jakiyapeer_db_user
 K465BgTjP3XjqGpe
 
 mongodb+srv://jakiyapeer_db_user:K465BgTjP3XjqGpe@cluster0.w8yvmy2.mongodb.net/
+mongodb+srv://jakiyapeer_db_user:K465BgTjP3XjqGpe@cluster0.w8yvmy2.mongodb.net/
